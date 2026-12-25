@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FictionBook xmlns="http://www.gribuser.ru/xml/fictionbook/2.0" xmlns:l="http://www.w3.org/1999/xlink">
+<description><title-info><book-title>测试小说</book-title><author><first-name>张</first-name><last-name>三</last-name></author><lang>zh</lang></title-info></description>
+<body>
+<section><title><p>第一卷 开端</p></title>
+<p>这是第一段正文，<emphasis>带有强调</emphasis>。</p>
+<p>这是第二段正文。</p>
+<subtitle>小节标题</subtitle>
+<poem><stanza><v>第一行诗</v><v>第二行诗</v></stanza></poem>
+</section>
+<section><title><p>第二卷 发展</p></title><p>新的章节内容。</p></section>
+</body></FictionBook>

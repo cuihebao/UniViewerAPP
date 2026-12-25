@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- 不申请 INTERNET 权限：所有解析、导入均在设备本地完成。 -->
+
+    <application
+        android:allowBackup="false"
+        android:fullBackupContent="@xml/backup_rules"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:largeHeap="true"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.UniViewer">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|uiMode"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+            <!--
+              外部“打开方式 / 用其他应用打开”入口（文件管理器、微信、QQ、浏览器下载等）。
+              不再按 MIME 白名单逐个列类型：微信等应用对 .dts 这类它不认识的扩展名，传过来的
+              MIME 可能是 */*、application/xxx 甚至空，白名单必然漏掉，用户就看不到本应用。
+
+              1) 通配 */*：匹配任何带 MIME 类型的 content:// 或 file:// 文件（.c/.cpp/.h/.dts/Office/电子书/PDF/任意二进制）
+              2) 只限 scheme、不写 mimeType：AOSP IntentFilter.matchData 规定，未声明类型的过滤器只匹配“没有 MIME 类型”的 Intent，
+                 正好兜住某些应用传 type=null 的情况。两条合起来 = 任何类型、任何来源的文件都会出现在“打开方式”里。
+            -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="content" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="file" />
+            </intent-filter>
+
+            <!-- 分享面板（“分享到其他应用”）同样不限类型，EXTRA_STREAM 指向的文件也能直接打开 -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
+        </activity>
+    </application>
+
+</manifest>
